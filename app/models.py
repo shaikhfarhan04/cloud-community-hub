@@ -99,7 +99,7 @@ class PostAttachment(db.Model):
     )
 
     s3_key = db.Column(
-        db.String(1024),
+        db.String(512),
         unique=True,
         nullable=False
     )

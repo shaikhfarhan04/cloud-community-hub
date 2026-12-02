@@ -4,8 +4,6 @@ from flask import Flask
 from dotenv import load_dotenv
 
 from app.extensions import db, login_manager, migrate, csrf
-from app.models import User, Category, Post
-
 from app.models import User, Category, Post, PostAttachment
 
 load_dotenv()
