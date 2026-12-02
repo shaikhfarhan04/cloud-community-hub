@@ -9,7 +9,7 @@
         {% if post %}Edit Article{% else %}Publish Article{% endif %}
     </h2>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
 
         <input type="hidden" name="csrf_token"
                value="{{ csrf_token() }}">
@@ -50,6 +50,25 @@
                   rows="10"
                   minlength="20"
                   required>{{ post.content if post else '' }}</textarea>
+                  
+<div class="mb-3">
+    <label for="resource_file" class="form-label">
+        Attach Study Material (Optional)
+    </label>
+
+    <input
+        type="file"
+        class="form-control"
+        id="resource_file"
+        name="resource_file"
+        accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip"
+    >
+
+    <small class="text-muted">
+        Allowed: PDF, DOC, DOCX, PPT, PPTX, TXT and ZIP.
+        Maximum size: 16 MB.
+    </small>
+</div>
 
         <button class="btn btn-primary">
             {% if post %}Update Article{% else %}Publish Article{% endif %}

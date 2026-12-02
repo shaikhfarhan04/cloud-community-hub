@@ -73,3 +73,54 @@ class Post(db.Model):
 
     author = db.relationship("User", back_populates="posts")
     category = db.relationship("Category", back_populates="posts")
+
+    attachments = db.relationship(
+        "PostAttachment",
+        back_populates="post",
+        cascade="all, delete-orphan"
+    )
+
+
+class PostAttachment(db.Model):
+    __tablename__ = "post_attachments"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    post_id = db.Column(
+        db.Integer,
+        db.ForeignKey("posts.id"),
+        nullable=False,
+        index=True
+    )
+
+    original_filename = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    s3_key = db.Column(
+        db.String(1024),
+        unique=True,
+        nullable=False
+    )
+
+    content_type = db.Column(
+        db.String(150),
+        nullable=False
+    )
+
+    file_size = db.Column(
+        db.BigInteger,
+        nullable=False
+    )
+
+    uploaded_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    post = db.relationship(
+        "Post",
+        back_populates="attachments"
+    )

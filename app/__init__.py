@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 from app.extensions import db, login_manager, migrate, csrf
 from app.models import User, Category, Post
 
+from app.models import User, Category, Post, PostAttachment
+
 load_dotenv()
 
 
@@ -64,5 +66,13 @@ def create_app(test_config=None):
 
         db.session.commit()
         print("Database initialized successfully.")
+
+    app.config["AWS_REGION"] = os.getenv("AWS_REGION", "ap-south-1")
+
+    app.config["S3_BUCKET_NAME"] = os.getenv("S3_BUCKET_NAME")
+
+    app.config["MAX_CONTENT_LENGTH"] = int(
+            os.getenv("MAX_CONTENT_LENGTH", "16777216")
+)
 
     return app
