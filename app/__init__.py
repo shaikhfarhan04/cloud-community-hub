@@ -26,6 +26,21 @@ def create_app(test_config=None):
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     if test_config:
+
+        database_url = app.config["SQLALCHEMY_DATABASE_URI"]
+
+        if database_url.startswith("mysql+pymysql://"):
+            app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+                "connect_args": {
+                    "ssl_ca": os.getenv(
+                        "RDS_SSL_CA",
+                        "/home/ec2-user/cloud-community-hub/global-bundle.pem"
+                    ),
+                    "ssl_verify_cert": True,
+                    "ssl_verify_identity": True,
+                }
+            }
+        
         app.config.update(test_config)
 
     os.makedirs(app.instance_path, exist_ok=True)
