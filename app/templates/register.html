@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card mx-auto">
+
+    <h2>Create Your Account</h2>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label class="form-label">Full Name</label>
+        <input class="form-control mb-3"
+               name="full_name" required minlength="2">
+
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control mb-3"
+               name="email" required>
+
+        <label class="form-label">User Type</label>
+
+        <select class="form-select mb-3" name="user_type" required>
+            <option value="student">Student</option>
+            <option value="professional">IT Professional</option>
+        </select>
+
+        <label class="form-label">Skills</label>
+        <input class="form-control mb-3"
+               name="skills" placeholder="AWS, Python, Java">
+
+        <label class="form-label">Experience (Years)</label>
+        <input type="number" class="form-control mb-3"
+               name="experience_years" min="0" max="60" value="0">
+
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control mb-3"
+               name="password" minlength="10" required>
+
+        <label class="form-label">Confirm Password</label>
+        <input type="password" class="form-control mb-3"
+               name="confirm_password" minlength="10" required>
+
+        <button class="btn btn-primary w-100">
+            Register
+        </button>
+
+    </form>
+
+    <p class="mt-3">
+        Already registered?
+        <a href="{{ url_for('auth.login') }}">Login</a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+
+body {
+    background: #f5f7fb;
+    color: #172b4d;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102a43, #176b87);
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-footer {
+    background: white;
+}
+
+.form-card,
+.content-card {
+    max-width: 720px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.content-card {
+    max-width: 900px;
+}
+
+.article-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    background-color: #176b87;
+    border-color: #176b87;
+}
+
+.btn-primary:hover {
+    background-color: #102a43;
+}
+
+footer {
+    border-top: 1px solid #ddd;
+}

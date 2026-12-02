@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome, {{ current_user.full_name }}</h2>
+
+<div class="row my-4">
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Account Type</h5>
+            <h4>{{ current_user.user_type|title }}</h4>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Experience</h5>
+            <h4>{{ current_user.experience_years }} Years</h4>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>My Articles</h5>
+            <h4>{{ my_posts|length }}</h4>
+        </div>
+    </div>
+
+</div>
+
+<h3>My Published Articles</h3>
+
+<a href="{{ url_for('posts.create') }}"
+   class="btn btn-primary my-3">Create New Article</a>
+
+{% for post in my_posts %}
+
+    <div class="card p-3 mb-3">
+
+        <h5>{{ post.title }}</h5>
+
+        <p>{{ post.category.name }}</p>
+
+        <a href="{{ url_for('posts.detail', post_id=post.id) }}">
+            View Article
+        </a>
+
+    </div>
+
+{% else %}
+
+    <p>You haven't published any articles yet.</p>
+
+{% endfor %}
+
+{% endblock %}
